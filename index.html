@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرئيسية | ميثم أسامة</title>
+
+    <meta name="description" content="ميثم أسامة، مطور ويب متخصص في تحويل أفكارك إلى حلول برمجية مبتكرة وفعالة. استعرض أعمالي وتواصل معي لبدء مشروعك.">
+    <meta name="keywords" content="مطور ويب, برمجة, مواقع, تطبيقات, ميثم أسامة, full-stack, front-end, back-end, web developer">
+    <meta property="og:title" content="الرئيسية | ميثم أسامة">
+    <meta property="og:description" content="من فكرة إلى واقع ملموس، أحول أفكارك إلى حلول برمجية مبتكرة.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { 
+            --bg-primary: #0a192f; 
+            --bg-secondary: #112240; 
+            --bg-overlay: rgba(10, 25, 47, 0.35);
+            --card-bg-color: rgba(17, 34, 64, 0.75);
+            --text-primary: #cbd5e1; 
+            --text-secondary: #94a3b8; 
+            --border-color: #1e293b; 
+            --accent-color: #818cf8; 
+            --flow-text-color: #818cf8;
+            --screen-text-color: #818cf8;
+        }
+        html.light { 
+            --bg-primary: #f1f5f9; 
+            --bg-secondary: #ffffff; 
+            --bg-overlay: rgba(241, 245, 249, 0.45);
+            --card-bg-color: rgba(255, 255, 255, 0.7);
+            --text-primary: #1e293b; 
+            --text-secondary: #475569; 
+            --border-color: #e2e8f0; 
+            --accent-color: #6366f1; 
+            --flow-text-color: #000000;
+            --screen-text-color: #000000;
+        }
+
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: var(--bg-primary); 
+            color: var(--text-primary); 
+            transition: background-color 0.3s ease, color 0.3s ease; 
+        }
+        
+        #code-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+        }
+        .body-overlay {
+            background-color: var(--bg-overlay);
+            backdrop-filter: blur(1px);
+            -webkit-backdrop-filter: blur(1px);
+            transition: background-color 0.3s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hacker-scene {
+            position: fixed; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 95vw; max-width: 1400px; height: 70vh;
+            z-index: 5;
+            opacity: 1;
+            display: flex; justify-content: center; align-items: center;
+            perspective: 1200px;
+            pointer-events: none;
+        }
+        .screens-container {
+            position: relative; width: 100%; height: 100%;
+            transform: rotateX(-14deg); transform-style: preserve-3d;
+        }
+        .screen {
+            position: absolute; top: 0; padding: 15px; border-radius: 12px; overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: rgba(17, 34, 64, 0.5);
+            animation: float 10s ease-in-out infinite;
+            transition: all 0.5s ease;
+        }
+        html.light .screen {
+             background: rgba(255, 255, 255, 0.5);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotateY(var(--y-rot)); }
+            50% { transform: translateY(-12px) rotateY(var(--y-rot)); }
+        }
+        #screen1 { width: 20%; height: 65%; left: -2%; --y-rot: 38deg; transform: rotateY(var(--y-rot)); animation-delay: -1.5s; }
+        #screen2 { width: 20%; height: 80%; left: 17%; --y-rot: 18deg; transform: rotateY(var(--y-rot)); animation-delay: -3.5s; }
+        #screen3 { width: 32%; height: 95%; left: 34%; z-index: 10; --y-rot: 0deg; transform: translateZ(25px); animation-delay: -2.5s; }
+        #screen4 { width: 20%; height: 80%; left: 63%; --y-rot: -18deg; transform: rotateY(var(--y-rot)); animation-delay: -5.5s; }
+        #screen5 { width: 20%; height: 65%; left: 82%; --y-rot: -38deg; transform: rotateY(var(--y-rot)); animation-delay: -4.5s; }
+        
+        .code-output {
+            color: var(--screen-text-color);
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 11px; white-space: pre-wrap; word-break: break-all;
+            opacity: 0.9;
+        }
+        
+        .cursor {
+            display: inline-block;
+            width: 7px;
+            height: 14px;
+            background-color: var(--accent-color);
+            animation: blink 1s step-end infinite;
+            vertical-align: bottom;
+            box-shadow: 0 0 8px var(--accent-color);
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #a78bfa, var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }       
+        .card-bg { 
+            background-color: var(--card-bg-color); 
+            border: 1px solid var(--border-color); 
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: background-color 0.3s, border-color 0.3s; 
+        }
+        .header-bg { 
+            background-color: var(--card-bg-color); 
+            border-bottom: 1px solid var(--border-color); 
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .section-animate { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .section-visible { opacity: 1; transform: translateY(0); }
+        .tilt-card { position: relative; transform-style: preserve-3d; transition: transform 0.1s ease-out; will-change: transform; perspective: 1000px; }
+        .tilt-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 0.5rem; background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0) 40%); opacity: 0; transition: opacity 0.3s; z-index: 1; pointer-events: none; }
+        .tilt-card:hover::before { opacity: 1; }
+        .message { padding: 8px 12px; border-radius: 12px; max-width: 80%; word-wrap: break-word; display: flex; flex-direction: column; }
+        .message.sent { background-color: var(--accent-color); color: white; align-self: flex-end; border-bottom-right-radius: 2px; }
+        .message.received { background-color: #374151; color: var(--text-primary); align-self: flex-start; border-bottom-left-radius: 2px; }
+        html.light .message.received { background-color: #e2e8f0; }
+        .message .timestamp { font-size: 0.65rem; color: rgba(255, 255, 255, 0.6); margin-top: 4px; text-align: left; }
+        .message.received .timestamp { color: var(--text-secondary); }
+        .notification-badge { background-color: #ef4444; color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; display: flex; justify-content: center; align-items: center; position: absolute; top: -5px; right: -10px; border: 2px solid var(--bg-primary); }
+
+    </style>
+</head>
+<body>
+
+<canvas id="code-canvas"></canvas>
+
+<div class="hacker-scene" id="hacker-scene">
+    <div class="screens-container">
+        <div class="screen" id="screen1"><div class="code-output"></div><span class="cursor"></span></div>
+        <div class="screen" id="screen2"><div class="code-output"></div><span class="cursor"></span></div>
+        <div class="screen" id="screen3"><div class="code-output"></div><span class="cursor"></span></div>
+        <div class="screen" id="screen4"><div class="code-output"></div><span class="cursor"></span></div>
+        <div class="screen" id="screen5"><div class="code-output"></div><span class="cursor"></span></div>
+    </div>
+</div>
+
+<div class="body-wrapper">
+<div class="body-overlay min-h-screen">
+    <header class="header-bg shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <h1 class="text-xl font-bold" data-key="welcomeMessage">مرحباً, <span id="username-display" class="gradient-text"></span></h1>
+                <a href="chat.html" id="admin-chat-link" class="relative text-[var(--text-secondary)] hover:text-[var(--accent-color)] transition-colors hidden" title="الانتقال إلى صفحة المحادثات" data-key-aria="adminChatAria">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                    <span id="notification-badge" class="notification-badge hidden"></span>
+                </a>
+            </div>
+            <div class="flex items-center gap-4">
+                <button id="lang-toggle" class="text-[var(--text-secondary)] hover:text-[var(--accent-color)] transition-colors font-semibold text-lg" data-key-aria="langToggleAria">EN</button>
+                <button id="theme-toggle" class="text-[var(--text-secondary)] hover:text-[var(--accent-color)] transition-colors" data-key-aria="themeToggleAria">
+                    <svg id="theme-icon-dark" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg id="theme-icon-light" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                </button>
+                <div class="relative">
+                    <button id="user-menu-button" class="w-10 h-10 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold text-xl hover:bg-indigo-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"></button>
+                    <div id="user-menu" class="hidden absolute left-0 mt-2 w-48 rounded-md shadow-lg py-1 card-bg z-50">
+                        <a href="#" id="logout-link" class="block px-4 py-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--accent-color)] hover:text-white transition-colors duration-200" data-key="logoutButton">تسجيل الخروج</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <main class="container mx-auto px-6 py-12 relative z-10">
+        <section class="text-center my-16 section-animate">
+            <div class="relative z-10">
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-4" data-key="heroTitle">أهلاً بك في مساحتي الإبداعية</h1>
+                <p class="text-lg md:text-xl max-w-3xl mx-auto text-[var(--text-secondary)]" data-key="heroSubtitle">من فكرة إلى واقع ملموس، أحول أفكارك إلى حلول برمجية مبتكرة وفعالة تلبي احتياجاتك الرقمية.</p>
+            </div>
+        </section>
+
+        <div class="grid md:grid-cols-2 gap-12 my-20">
+            <section class="section-animate tilt-card">
+                <h2 class="text-3xl font-bold mb-6 gradient-text" data-key="aboutMeTitle">نبذة عني</h2>
+                <div class="card-bg p-8 rounded-lg shadow-xl space-y-4">
+                    <p data-key="aboutMeText">اسمي ميثم أسامة، طالب دبلوم في البرمجة وتطوير الويب بالكلية التقنية بالأحساء. شغوف بتحويل الأفكار المعقدة إلى تطبيقات ومواقع ويب سهلة الاستخدام. أمتلك خبرة جيدة في التعامل مع لغات الواجهة الأمامية والخلفية، وأسعى دائماً لتعلم كل ما هو جديد في عالم التقنية.</p>
+                </div>
+            </section>
+            <section class="section-animate tilt-card" style="transition-delay: 150ms;">
+                <h2 class="text-3xl font-bold mb-6 gradient-text" data-key="whatIOfferTitle">ماذا أقدم؟</h2>
+                <div class="card-bg p-8 rounded-lg shadow-xl space-y-4">
+                    <p data-key="whatIOfferText">هذا الموقع هو منصتي الخاصة لعرض مهاراتي واستقبال مشاريعكم. أقدم خدمات برمجة وتطوير متكاملة، بدءاً من المواقع التعريفية البسيطة وصولاً إلى التطبيقات المعقدة. هدفي هو تقديم حلول برمجية عالية الجودة تلبي طموحاتكم.</p>
+                </div>
+            </section>
+        </div>
+        
+        <section class="mt-20 text-center section-animate" style="transition-delay: 300ms;">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4" data-key="ctaTitle">لديك فكرة مشروع؟</h2>
+            <p class="text-lg text-[var(--text-secondary)] mb-8" data-key="ctaSubtitle">لنتحدث عن تفاصيل مشروعك ونرى كيف يمكننا تحويله إلى حقيقة.</p>
+            <button id="start-chat-button" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-lg py-4 px-10 rounded-lg transition-transform duration-300 transform hover:scale-105 shadow-lg shadow-indigo-600/40" data-key="ctaButton">
+                ابدأ المحادثة الآن
+            </button>
+            <div id="chat-widget" class="hidden w-full max-w-2xl mx-auto mt-8 rounded-xl shadow-2xl card-bg z-50 flex flex-col text-left">
+                <div class="flex justify-between items-center p-4 border-b border-[var(--border-color)]">
+                    <h3 class="font-bold" data-key="chatTitle">محادثة فورية</h3>
+                    <button id="close-chat-widget" class="text-[var(--text-secondary)] hover:text-white text-2xl">&times;</button>
+                </div>
+                <div id="chat-widget-messages" class="flex-1 p-4 overflow-y-auto flex flex-col h-80 space-y-4"></div>
+                <div class="p-4 border-t border-[var(--border-color)]">
+                    <div class="flex items-center">
+                        <input type="text" id="chat-widget-input" data-key="chatPlaceholder" placeholder="اكتب رسالتك..." class="flex-1 p-2 rounded-lg border focus:outline-none focus:border-[var(--accent-color)] text-[var(--text-primary)]" style="background-color: var(--card-bg-color);">
+                        <button id="chat-widget-send-button" class="mr-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg" data-key="chatSendButton">إرسال</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    // --- Flowing Code & Hacker Scene Animation Logic (Original) ---
+    const canvas = document.getElementById('code-canvas');
+    const ctx = canvas.getContext('2d');
+    let animationFrameId;
+    let flowingCode = [];
+    const codeKeywords = ['function','const','let','var','if','else','for','while','return','import','export','class','public','private','static','void','int','string','bool','true','false','null','await','async','=>','{}','[]','()','//','/*','*/','<div>','</div>','SELECT','FROM','WHERE'];
+    class CodeFragment {
+        constructor(color) { this.text = codeKeywords[Math.floor(Math.random() * codeKeywords.length)]; this.color = color; this.life = Math.random() * 300 + 250; this.maxLife = this.life; const spawnSide = Math.floor(Math.random() * 4); const speed = Math.random() * 0.2 + 0.1; switch(spawnSide) { case 0: this.x = -50; this.y = Math.random() * canvas.height; this.vx = speed; this.vy = (Math.random() - 0.5) * 0.1; break; case 1: this.x = canvas.width + 50; this.y = Math.random() * canvas.height; this.vx = -speed; this.vy = (Math.random() - 0.5) * 0.1; break; case 2: this.x = Math.random() * canvas.width; this.y = canvas.height + 50; this.vx = (Math.random() - 0.5) * 0.1; this.vy = -speed; break; case 3: this.x = Math.random() * canvas.width; this.y = -50; this.vx = (Math.random() - 0.5) * 0.1; this.vy = speed; break; } }
+        draw() { ctx.font = "14px 'Fira Code'"; ctx.fillStyle = this.color; ctx.globalAlpha = (this.life / this.maxLife) * 0.7; ctx.fillText(this.text, this.x, this.y); }
+        update() { this.x += this.vx; this.y += this.vy; this.life--; }
+    }
+    const setupCodeFlow = () => { if (animationFrameId) cancelAnimationFrame(animationFrameId); canvas.width = window.innerWidth; canvas.height = window.innerHeight; flowingCode = []; animate(); };
+    const animate = () => { const style = getComputedStyle(document.documentElement); const textColor = style.getPropertyValue('--flow-text-color').trim(); const bgColor = style.getPropertyValue('--bg-primary').trim(); ctx.globalAlpha = 0.1; ctx.fillStyle = bgColor; ctx.fillRect(0, 0, canvas.width, canvas.height); if (Math.random() < 0.8) { flowingCode.push(new CodeFragment(textColor)); } for (let i = flowingCode.length - 1; i >= 0; i--) { if (flowingCode[i].life <= 0) { flowingCode.splice(i, 1); } else { flowingCode[i].update(); flowingCode[i].draw(); } } animationFrameId = requestAnimationFrame(animate); };
+    window.addEventListener('resize', setupCodeFlow);
+    setupCodeFlow();
+    const screens = document.querySelectorAll('.screen');
+    const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+    const codeSnippets = [ `// Initialize neural network...\nconst network = new NeuralNetwork([...]);`, `async function fetchUserData(userId) {\n  const res = await fetch(...);\n  return res.json();\n}`, `def train_model(X_train, y_train):\n    model = LogisticRegression()\n    model.fit(X_train, y_train)\n    return model` ];
+    async function typeCode(screen, code) { const codeOutput = screen.querySelector('.code-output'); const cursor = screen.querySelector('.cursor'); codeOutput.innerHTML += '\n<span style="opacity: 0.6">&gt; </span>'; screen.scrollTop = screen.scrollHeight; cursor.style.display = 'inline-block'; for (let i = 0; i < code.length; i++) { codeOutput.innerHTML += code[i]; screen.scrollTop = screen.scrollHeight; await sleep(Math.random() * 20 + 5); } cursor.style.display = 'none'; }
+    async function runScreenAnimation(screen) { const codeOutput = screen.querySelector('.code-output'); await sleep(Math.random() * 2000); while (true) { if (codeOutput.scrollHeight > screen.clientHeight * 0.75) { await sleep(5000); codeOutput.innerHTML = ''; } const snippet = codeSnippets[Math.floor(Math.random() * codeSnippets.length)]; await typeCode(screen, snippet); await sleep(3000); } }
+    screens.forEach(runScreenAnimation);
+
+    // --- Merged Site Script ---
+    const adminUsername = "Maytham";
+    let currentUser = null; 
+
+    // --- NEW: Notification Logic Variables ---
+    let originalTitle = document.title;
+    let notificationInterval = null;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    const translations = {
+        ar: { welcomeMessage: "مرحباً", logoutButton: "تسجيل الخروج", heroTitle: "أهلاً بك في مساحتي الإبداعية", heroSubtitle: "من فكرة إلى واقع ملموس، أحول أفكارك إلى حلول برمجية مبتكرة وفعالة تلبي احتياجاتك الرقمية.", aboutMeTitle: "نبذة عني", aboutMeText: "اسمي ميثم أسامة، طالب دبلوم في البرمجة وتطوير الويب بالكلية التقنية بالأحساء. شغوف بتحويل الأفكار المعقدة إلى تطبيقات ومواقع ويب سهلة الاستخدام. أمتلك خبرة جيدة في التعامل مع لغات الواجهة الأمامية والخلفية، وأسعى دائماً لتعلم كل ما هو جديد في عالم التقنية.", whatIOfferTitle: "ماذا أقدم؟", whatIOfferText: "هذا الموقع هو منصتي الخاصة لعرض مهاراتي واستقبال مشاريعكم. أقدم خدمات برمجة وتطوير متكاملة، بدءاً من المواقع التعريفية البسيطة وصولاً إلى التطبيقات المعقدة. هدفي هو تقديم حلول برمجية عالية الجودة تلبي طموحاتكم.", ctaTitle: "لديك فكرة مشروع؟", ctaSubtitle: "لنتحدث عن تفاصيل مشروعك ونرى كيف يمكننا تحويله إلى حقيقة.", ctaButton: "ابدأ المحادثة الآن", chatTitle: "محادثة فورية", chatPlaceholder: "اكتب رسالتك...", chatSendButton: "إرسال", adminChatAria: "الانتقال إلى صفحة المحادثات", langToggleAria: "التبديل إلى اللغة الإنجليزية", themeToggleAria: "تبديل الوضع الفاتح والداكن" },
+        en: { welcomeMessage: "Welcome", logoutButton: "Logout", heroTitle: "Welcome to My Creative Space", heroSubtitle: "From an idea to a tangible reality, I transform your thoughts into innovative and effective software solutions that meet your digital needs.", aboutMeTitle: "About Me", aboutMeText: "My name is Maytham Osamah, a diploma student in Web Programming and Development. I'm passionate about turning complex ideas into user-friendly web applications. I have good experience with both front-end and back-end languages and always strive to learn what's new in tech.", whatIOfferTitle: "What I Offer", whatIOfferText: "This website is my platform to showcase my skills and take on your projects. I offer comprehensive programming and development services, from simple informational sites to complex applications. My goal is to deliver high-quality software solutions that meet your ambitions.", ctaTitle: "Have a Project Idea?", ctaSubtitle: "Let's talk about your project details and see how we can bring it to life.", ctaButton: "Start Chat Now", chatTitle: "Live Chat", chatPlaceholder: "Type your message...", chatSendButton: "Send", adminChatAria: "Go to chats page", langToggleAria: "Switch to Arabic language", themeToggleAria: "Toggle light and dark mode" }
+    };
+    
+    const dom = {
+        langToggle: document.getElementById('lang-toggle'), themeToggle: document.getElementById('theme-toggle'), darkIcon: document.getElementById('theme-icon-dark'), lightIcon: document.getElementById('theme-icon-light'), userMenuButton: document.getElementById('user-menu-button'), userMenu: document.getElementById('user-menu'), logoutLink: document.getElementById('logout-link'), usernameDisplay: document.getElementById('username-display'), startChatButton: document.getElementById('start-chat-button'), adminChatLink: document.getElementById('admin-chat-link'), chatWidget: document.getElementById('chat-widget'), closeChatWidget: document.getElementById('close-chat-widget'), chatWidgetInput: document.getElementById('chat-widget-input'), chatWidgetSendButton: document.getElementById('chat-widget-send-button'), chatWidgetMessages: document.getElementById('chat-widget-messages'), notificationBadge: document.getElementById('notification-badge'),
+    };
+    
+    // --- Helper Functions ---
+    const formatTimestamp = (timestamp) => { if (!timestamp) return ''; const date = new Date(timestamp); return date.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', hour12: true }); };
+    const getChatDatabase = () => JSON.parse(localStorage.getItem('chatDatabase')) || {};
+    const saveChatDatabase = (db) => localStorage.setItem('chatDatabase', JSON.stringify(db));
+    const setLanguage = (lang) => {
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        dom.langToggle.textContent = lang === 'ar' ? 'EN' : 'ع';
+        document.querySelectorAll('[data-key]').forEach(el => {
+            const key = el.dataset.key;
+            if (translations[lang] && translations[lang][key]) {
+                if (key === 'welcomeMessage') {
+                    const welcomeText = translations[lang][key];
+                    const username = dom.usernameDisplay ? dom.usernameDisplay.textContent : '';
+                    el.innerHTML = `${welcomeText}, <span id="username-display" class="gradient-text">${username}</span>`;
+                } else { el.textContent = translations[lang][key]; }
+            }
+        });
+        document.querySelectorAll('[data-key-aria]').forEach(el => {
+            const key = el.dataset.keyAria;
+            if (translations[lang] && translations[lang][key]) { el.setAttribute('aria-label', translations[lang][key]); }
+        });
+        if (dom.chatWidgetInput) dom.chatWidgetInput.placeholder = translations[lang].chatPlaceholder;
+    };
+    const applyTheme = (theme) => { document.documentElement.classList.toggle('light', theme === 'light'); document.documentElement.classList.toggle('dark', theme === 'dark'); dom.darkIcon.classList.toggle('hidden', theme === 'light'); dom.lightIcon.classList.toggle('hidden', theme !== 'light'); };
+
+    // --- NEW: Guest & Admin Notification Logic ---
+    function playNotificationSound() {
+        try {
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            gainNode.gain.value = 0.1; // Low volume
+            oscillator.frequency.value = 800; // Tone pitch
+            oscillator.type = 'sine';
+            oscillator.start(audioCtx.currentTime);
+            oscillator.stop(audioCtx.currentTime + 0.2); // Play for 0.2 seconds
+        } catch(e) {
+            console.error("Could not play sound:", e);
+        }
+    }
+    function showTitleNotification() {
+        if (notificationInterval) clearInterval(notificationInterval);
+        let isOriginalTitle = true;
+        notificationInterval = setInterval(() => {
+            document.title = isOriginalTitle ? `(1) رسالة جديدة!` : originalTitle;
+            isOriginalTitle = !isOriginalTitle;
+        }, 1200);
+    }
+    function clearTitleNotification() {
+        clearInterval(notificationInterval);
+        notificationInterval = null;
+        document.title = originalTitle;
+    }
+    const updateAdminNotificationBadge = () => {
+        if (!currentUser || currentUser.username.toLowerCase() !== adminUsername.toLowerCase()) return;
+        const chatDB = getChatDatabase();
+        let unreadConversationsCount = 0;
+        for (const username in chatDB) {
+            if (chatDB[username].some(msg => msg.senderId !== adminUsername.toLowerCase() && !msg.isReadByAdmin)) {
+                unreadConversationsCount++;
+            }
+        }
+        if (unreadConversationsCount > 0) {
+            dom.notificationBadge.textContent = unreadConversationsCount;
+            dom.notificationBadge.classList.remove('hidden');
+        } else {
+            dom.notificationBadge.classList.add('hidden');
+        }
+    };
+
+    // --- Core Chat Functions (localStorage based) ---
+    const handleUser = (user) => {
+        currentUser = user;
+        if (user) {
+            const isUserAdmin = user.username.toLowerCase() === adminUsername.toLowerCase();
+            dom.usernameDisplay.textContent = isUserAdmin ? 'المدير' : user.username;
+            dom.userMenuButton.textContent = user.username[0].toUpperCase();
+            dom.startChatButton.style.display = isUserAdmin ? 'none' : 'inline-block';
+            dom.adminChatLink.style.display = isUserAdmin ? 'block' : 'none';
+            dom.userMenuButton.disabled = false;
+            if (isUserAdmin) {
+                updateAdminNotificationBadge();
+            }
+        } else {
+            dom.usernameDisplay.textContent = 'الضيف'; dom.userMenuButton.textContent = 'ض'; dom.startChatButton.style.display = 'none'; dom.adminChatLink.style.display = 'none'; dom.userMenuButton.disabled = true;
+        }
+        setLanguage(localStorage.getItem('language') || 'ar');
+    };
+    const checkUserLogin = () => {
+        const userDataString = localStorage.getItem('loggedInUser');
+        if (!userDataString) {
+            window.location.href = './login.html';
+            return;
+        }
+        handleUser(JSON.parse(userDataString));
+    };
+    const displayMessages = () => {
+        if (!currentUser) return;
+        dom.chatWidgetMessages.innerHTML = '';
+        const chatDB = getChatDatabase();
+        const userMessages = chatDB[currentUser.username.toLowerCase()] || [];
+        if (userMessages.length === 0) {
+            const welcomeDiv = document.createElement('div');
+            welcomeDiv.className = 'message received';
+            welcomeDiv.innerHTML = `<span>مرحباً ${currentUser.username}! كيف يمكنني مساعدتك اليوم؟</span><span class="timestamp">${formatTimestamp(Date.now())}</span>`;
+            dom.chatWidgetMessages.appendChild(welcomeDiv);
+            return;
+        }
+        userMessages.forEach(msg => {
+            const div = document.createElement('div');
+            const isSentMessage = msg.senderId === currentUser.username.toLowerCase();
+            div.className = `message ${isSentMessage ? 'sent' : 'received'}`;
+            div.innerHTML = `<span>${msg.text}</span><span class="timestamp">${formatTimestamp(msg.timestamp)}</span>`;
+            dom.chatWidgetMessages.appendChild(div);
+        });
+        dom.chatWidgetMessages.scrollTop = dom.chatWidgetMessages.scrollHeight;
+    };
+    const sendMessage = () => {
+        const text = dom.chatWidgetInput.value.trim();
+        if (!text || !currentUser) return;
+        const chatDB = getChatDatabase();
+        const userKey = currentUser.username.toLowerCase();
+        if (!chatDB[userKey]) { chatDB[userKey] = []; }
+        const newMessage = { senderId: userKey, text: text, timestamp: Date.now(), isReadByAdmin: false };
+        chatDB[userKey].push(newMessage);
+        saveChatDatabase(chatDB);
+        dom.chatWidgetInput.value = '';
+        dom.chatWidgetInput.focus();
+        displayMessages();
+    };
+    
+    // --- Event Listeners ---
+    dom.langToggle.addEventListener('click', () => { const newLang = document.documentElement.lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('language', newLang); setLanguage(newLang); });
+    dom.themeToggle.addEventListener('click', () => { const newTheme = document.documentElement.classList.contains('light') ? 'dark' : 'light'; localStorage.setItem('theme', newTheme); applyTheme(newTheme); });
+    dom.userMenuButton.addEventListener('click', (e) => { e.stopPropagation(); if (!dom.userMenuButton.disabled) { dom.userMenu.classList.toggle('hidden'); } });
+    dom.logoutLink.addEventListener('click', (e) => { e.preventDefault(); localStorage.removeItem('loggedInUser'); window.location.href = './login.html'; });
+    document.addEventListener('click', () => { if (dom.userMenu && !dom.userMenu.classList.contains('hidden')) { dom.userMenu.classList.add('hidden'); } });
+    dom.startChatButton.addEventListener('click', () => { dom.chatWidget.classList.remove('hidden'); displayMessages(); clearTitleNotification(); });
+    dom.closeChatWidget.addEventListener('click', () => { dom.chatWidget.classList.add('hidden'); });
+    dom.chatWidgetSendButton.addEventListener('click', sendMessage);
+    dom.chatWidgetInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendMessage(); } });
+    const tiltCards = document.querySelectorAll('.tilt-card');
+    tiltCards.forEach(card => {
+        card.addEventListener('mousemove', e => { const rect = card.getBoundingClientRect(); const x = e.clientX - rect.left; const y = e.clientY - rect.top; const { offsetWidth: width, offsetHeight: height } = card; const rotateX = ((height / 2) - y) / 10; const rotateY = (x - (width / 2)) / 10; card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`; card.style.setProperty('--mouse-x', `${x}px`); card.style.setProperty('--mouse-y', `${y}px`); });
+        card.addEventListener('mouseleave', () => { card.style.transform = 'rotateX(0deg) rotateY(0deg)'; });
+    });
+    const sections = document.querySelectorAll('.section-animate');
+    const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('section-visible'); } }); }, { threshold: 0.2 });
+    sections.forEach(section => observer.observe(section));
+    
+    window.addEventListener('storage', (event) => {
+        if (event.key === 'chatDatabase' && currentUser) {
+            // Logic for Admin
+            if (currentUser.username.toLowerCase() === adminUsername.toLowerCase()) {
+                updateAdminNotificationBadge();
+            } 
+            // Logic for Guest
+            else {
+                const oldDb = JSON.parse(event.oldValue || '{}');
+                const newDb = getChatDatabase();
+                const userKey = currentUser.username.toLowerCase();
+                const oldMessages = oldDb[userKey] || [];
+                const newMessages = newDb[userKey] || [];
+
+                if (newMessages.length > oldMessages.length) {
+                    const lastMessage = newMessages[newMessages.length - 1];
+                    if (lastMessage.senderId === adminUsername.toLowerCase()) {
+                        if (dom.chatWidget.classList.contains('hidden')) {
+                            playNotificationSound();
+                            showTitleNotification();
+                        }
+                    }
+                }
+                if (!dom.chatWidget.classList.contains('hidden')) {
+                    displayMessages();
+                }
+            }
+        }
+    });
+
+    // --- Initial Load ---
+    applyTheme(localStorage.getItem('theme') || 'dark');
+    checkUserLogin();
+});
+</script>
+
+</body>
+
+</html>
