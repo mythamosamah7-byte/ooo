@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>تسجيل الدخول | ميثم أسامة</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -33,11 +34,11 @@
             z-index: 0;
         }
         .form-container { 
-            backdrop-filter: blur(5px); 
-            -webkit-backdrop-filter: blur(5px); 
-            background-color: rgba(10, 15, 25, 0.6); 
-            border: 1px solid rgba(139, 92, 246, 0.2); 
-            box-shadow: 0 0 50px rgba(99, 102, 241, 0.1);
+            backdrop-filter: blur(10px); 
+            -webkit-backdrop-filter: blur(10px); 
+            background-color: rgba(10, 15, 25, 0.7); 
+            border: 1px solid rgba(139, 92, 246, 0.3); 
+            box-shadow: 0 0 50px rgba(99, 102, 241, 0.15);
         }
         @keyframes fadeIn { 
             from { opacity: 0; transform: translateY(20px); } 
@@ -54,11 +55,13 @@
     
     <div class="relative z-10 flex items-center justify-center min-h-screen p-4">
         <div class="w-full max-w-md text-white p-8 rounded-2xl shadow-2xl form-container animate-fade-in">
+            
             <div id="login-view">
                 <div class="text-center mb-8">
                     <h1 class="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-indigo-400">مرحباً بعودتك</h1>
                     <p class="text-white/70 mt-2">سجل دخولك لمتابعة مشاريعك</p>
                 </div>
+                
                 <div class="space-y-6">
                     <div class="relative">
                         <input type="text" id="login-username" class="w-full pl-10 pr-4 py-3 bg-gray-900/50 border-2 border-gray-700 rounded-lg focus:outline-none focus:border-indigo-500 focus:bg-gray-900 transition-colors" placeholder="اسم المستخدم" required>
@@ -69,16 +72,25 @@
                         <svg class="w-6 h-6 absolute top-1/2 left-3 transform -translate-y-1/2 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                         <button type="button" id="toggle-login-password" class="absolute top-1/2 right-3 transform -translate-y-1/2 text-white/50 hover:text-white/80">
                             <svg id="eye-login" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                            <svg id="eye-slash-login" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7 1.274-4.057 5.064-7 9.542-7c1.41 0 2.76.347 3.98.958l-1.074 1.074A3.003 3.003 0 0012 12a3 3 0 002.825 2.875l1.05 1.05a4.504 4.504 0 01-.05.05zm2.125-1.125l-1.074-1.074A3.003 3.003 0 0012 12a3 3 0 002.825 2.875l1.05 1.05a4.504 4.504 0 01-.05.05zM21 21l-4.243-4.243m-1.13-1.13L15 15m-3-3l-1.13-1.13M3 3l18 18"></path></svg>
+                            <svg id="eye-slash-login" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7 1.274-4.057-5.064-7 9.542-7c1.41 0 2.76.347 3.98.958l-1.074 1.074A3.003 3.003 0 0012 12a3 3 0 002.825 2.875l1.05 1.05a4.504 4.504 0 01-.05.05zm2.125-1.125l-1.074-1.074A3.003 3.003 0 0012 12a3 3 0 002.825 2.875l1.05 1.05a4.504 4.504 0 01-.05.05zM21 21l-4.243-4.243m-1.13-1.13L15 15m-3-3l-1.13-1.13M3 3l18 18"></path></svg>
                         </button>
                     </div>
                     <button id="login-button" class="w-full bg-indigo-600 font-bold py-3 rounded-lg hover:bg-indigo-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-indigo-600/30">تسجيل الدخول</button>
                 </div>
+
                 <div class="my-6 flex items-center"><hr class="flex-grow border-gray-700"><span class="mx-4 text-white/60 text-sm">أو</span><hr class="flex-grow border-gray-700"></div>
-                <button id="google-login-button" class="w-full flex items-center justify-center gap-3 bg-gray-200 text-gray-800 font-bold py-3 rounded-lg hover:bg-white transition-all duration-300 transform hover:scale-105">
-                     <svg class="w-6 h-6" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"></path><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"></path><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"></path><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571l6.19,5.238C42.021,35.591,44,30.134,44,24C44,22.659,43.862,21.35,43.611,20.083z"></path></svg>
-                    المتابعة باستخدام جوجل (معطل)
-                </button>
+                
+                <div class="flex justify-center flex-col items-center">
+                    <div id="g_id_onload"
+                         data-client_id="980317262264-l9hq5qnk5ako5feeibu378302tu3khm8.apps.googleusercontent.com"
+                         data-context="signin"
+                         data-ux_mode="popup"
+                         data-callback="handleCredentialResponse"
+                         data-auto_prompt="false">
+                    </div>
+                    <div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="filled_blue" data-text="signin_with" data-size="large" data-logo_alignment="left"></div>
+                </div>
+
                 <p class="text-center mt-8 text-sm text-white/70">ليس لديك حساب؟ <a href="#" id="show-signup" class="text-indigo-400 hover:underline font-semibold">أنشئ حساباً جديداً</a></p>
             </div>
             
@@ -98,15 +110,15 @@
                         <svg class="w-6 h-6 absolute top-1/2 left-3 transform -translate-y-1/2 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                         <button type="button" id="toggle-signup-password" class="absolute top-1/2 right-3 transform -translate-y-1/2 text-white/50 hover:text-white/80">
                             <svg id="eye-signup" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                            <svg id="eye-slash-signup" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7 1.274-4.057 5.064-7 9.542-7c1.41 0 2.76.347 3.98.958l-1.074 1.074A3.003 3.003 0 0012 12a3 3 0 002.825 2.875l1.05 1.05a4.504 4.504 0 01-.05.05zm2.125-1.125l-1.074-1.074A3.003 3.003 0 0012 12a3 3 0 002.825 2.875l1.05 1.05a4.504 4.504 0 01-.05.05zM21 21l-4.243-4.243m-1.13-1.13L15 15m-3-3l-1.13-1.13M3 3l18 18"></path></svg>
+                            <svg id="eye-slash-signup" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7 1.274-4.057-5.064-7 9.542-7c1.41 0 2.76.347 3.98.958l-1.074 1.074A3.003 3.003 0 0012 12a3 3 0 002.825 2.875l1.05 1.05a4.504 4.504 0 01-.05.05zm2.125-1.125l-1.074-1.074A3.003 3.003 0 0012 12a3 3 0 002.825 2.875l1.05 1.05a4.504 4.504 0 01-.05.05zM21 21l-4.243-4.243m-1.13-1.13L15 15m-3-3l-1.13-1.13M3 3l18 18"></path></svg>
                         </button>
                     </div>
                     <div class="relative">
-                        <input type="password" id="signup-password-confirm" class="w-full pl-10 pr-10 py-3 bg-gray-900/50 border-2 border-gray-700 rounded-lg focus:outline-none focus:border-indigo-500 focus:bg-gray-900 transition-colors" placeholder=" تاكيد كلمة المرور" required>
+                        <input type="password" id="signup-password-confirm" class="w-full pl-10 pr-10 py-3 bg-gray-900/50 border-2 border-gray-700 rounded-lg focus:outline-none focus:border-indigo-500 focus:bg-gray-900 transition-colors" placeholder=" تأكيد كلمة المرور" required>
                         <svg class="w-6 h-6 absolute top-1/2 left-3 transform -translate-y-1/2 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                         <button type="button" id="toggle-signup-password-confirm" class="absolute top-1/2 right-3 transform -translate-y-1/2 text-white/50 hover:text-white/80">
                             <svg id="eye-signup-confirm" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                            <svg id="eye-slash-signup-confirm" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7 1.274-4.057 5.064-7 9.542-7c1.41 0 2.76.347 3.98.958l-1.074 1.074A3.003 3.003 0 0012 12a3 3 0 002.825 2.875l1.05 1.05a4.504 4.504 0 01-.05.05zm2.125-1.125l-1.074-1.074A3.003 3.003 0 0012 12a3 3 0 002.825 2.875l1.05 1.05a4.504 4.504 0 01-.05.05zM21 21l-4.243-4.243m-1.13-1.13L15 15m-3-3l-1.13-1.13M3 3l18 18"></path></svg>
+                            <svg id="eye-slash-signup-confirm" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7 1.274-4.057-5.064-7 9.542-7c1.41 0 2.76.347 3.98.958l-1.074 1.074A3.003 3.003 0 0012 12a3 3 0 002.825 2.875l1.05 1.05a4.504 4.504 0 01-.05.05zm2.125-1.125l-1.074-1.074A3.003 3.003 0 0012 12a3 3 0 002.825 2.875l1.05 1.05a4.504 4.504 0 01-.05.05zM21 21l-4.243-4.243m-1.13-1.13L15 15m-3-3l-1.13-1.13M3 3l18 18"></path></svg>
                         </button>
                     </div>
                     <button id="signup-button" class="w-full bg-purple-600 font-bold py-3 rounded-lg hover:bg-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-purple-600/30">إنشاء الحساب</button>
@@ -119,12 +131,36 @@
     </div>
     
     <script>
+        // دالة فك تشفير بيانات جوجل لاستخراج الاسم والصورة والبريد
+        function parseJwt(token) {
+            const base64Url = token.split('.')[1];
+            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            const jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
+                return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+            }).join(''));
+            return JSON.parse(jsonPayload);
+        }
+
+        // معالجة الرد القادم من جوجل بعد نجاح الدخول
+        function handleCredentialResponse(response) {
+            try {
+                const data = parseJwt(response.credential);
+                const loginData = { 
+                    username: data.name, 
+                    email: data.email, 
+                    picture: data.picture,
+                    isGoogle: true 
+                };
+                localStorage.setItem('loggedInUser', JSON.stringify(loginData));
+                window.location.href = './index.html';
+            } catch (err) {
+                console.error("خطأ في تسجيل جوجل:", err);
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             let mockUserDatabase = JSON.parse(localStorage.getItem('userDatabase')) || [ { username: "user", email: "user@example.com", password: "password123" } ];
             const saveUserDatabase = () => localStorage.setItem('userDatabase', JSON.stringify(mockUserDatabase));
-            if (!localStorage.getItem('chatDatabase')) {
-                localStorage.setItem('chatDatabase', JSON.stringify({}));
-            }
             
             const loginView = document.getElementById('login-view');
             const signupView = document.getElementById('signup-view');
@@ -139,7 +175,6 @@
             const signupPasswordInput = document.getElementById('signup-password');
             const signupPasswordConfirmInput = document.getElementById('signup-password-confirm');
             const signupButton = document.getElementById('signup-button');
-            const googleLoginButton = document.getElementById('google-login-button');
             
             const showError = (msg) => { errorMessage.textContent = msg; setTimeout(() => { errorMessage.textContent = ''; }, 3000); };
             
@@ -192,20 +227,15 @@
                 if (password !== passwordConfirm) return showError("كلمتا المرور غير متطابقتين.");
                 if (username.toLowerCase() === 'maytham') return showError("هذا الاسم محجوز للمدير.");
                 if (mockUserDatabase.some(u => u.username.toLowerCase() === username.toLowerCase())) return showError("اسم المستخدم هذا محجوز بالفعل.");
-                if (mockUserDatabase.some(u => u.email.toLowerCase() === email.toLowerCase())) return showError("هذا البريد الإلكتروني مسجل بالفعل.");
                 const newUser = { username, email, password };
                 mockUserDatabase.push(newUser);
                 saveUserDatabase();
-                const loginData = { username: newUser.username };
-                localStorage.setItem('loggedInUser', JSON.stringify(loginData));
+                localStorage.setItem('loggedInUser', JSON.stringify({ username }));
                 window.location.href = './index.html';
             };
 
             loginButton.addEventListener('click', handleLogin);
-            loginPasswordInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin(); });
             signupButton.addEventListener('click', handleSignup);
-            signupPasswordConfirmInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleSignup(); });
-            googleLoginButton.addEventListener('click', () => { showError('ميزة تسجيل الدخول بواسطة جوجل معطلة حالياً.'); });
         });
     </script>
     
@@ -214,6 +244,7 @@
         import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
         import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
         import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+        
         document.addEventListener('DOMContentLoaded', () => {
             const canvas = document.getElementById('code-rain-canvas');
             if (!canvas) return;
@@ -222,76 +253,42 @@
             const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            
             const renderScene = new RenderPass(scene, camera);
             const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.5, 0.4, 0.85);
-            bloomPass.threshold = 0;
-            bloomPass.strength = 1.2;
-            bloomPass.radius = 0.5;
+            bloomPass.threshold = 0; bloomPass.strength = 1.2; bloomPass.radius = 0.5;
             const composer = new EffectComposer(renderer);
-            composer.addPass(renderScene);
-            composer.addPass(bloomPass);
+            composer.addPass(renderScene); composer.addPass(bloomPass);
+
             const codeSymbols = ['<>', '{}', '=>', '()', 'const', 'let', '/>', 'var', 'fn', '*', '//'];
             const textures = codeSymbols.map(char => {
-                const canvas = document.createElement('canvas');
-                const ctx = canvas.getContext('2d');
-                canvas.width = 128;
-                canvas.height = 128;
-                ctx.fillStyle = 'white';
-                ctx.font = 'bold 50px monospace';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(char, 64, 64);
-                return new THREE.CanvasTexture(canvas);
+                const c = document.createElement('canvas'); const ctx = c.getContext('2d');
+                c.width = 128; c.height = 128; ctx.fillStyle = 'white';
+                ctx.font = 'bold 50px monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(char, 64, 64); return new THREE.CanvasTexture(c);
             });
-            const particlesCount = 1000;
-            const particlesGroup = new THREE.Group();
-            scene.add(particlesGroup);
-            for (let i = 0; i < particlesCount; i++) {
-                const texture = textures[Math.floor(Math.random() * textures.length)];
-                const material = new THREE.SpriteMaterial({ 
-                    map: texture, 
-                    color: 0x818cf8,
-                    blending: THREE.AdditiveBlending,
-                    depthWrite: false,
-                    transparent: true,
-                    opacity: 0.7
-                });
-                const sprite = new THREE.Sprite(material);
-                sprite.position.set(
-                    (Math.random() - 0.5) * 30,
-                    (Math.random() - 0.5) * 40,
-                    (Math.random() - 0.5) * 30
-                );
-                sprite.velocity = new THREE.Vector3(0, - (Math.random() * 0.02 + 0.01), 0);
+
+            const particlesGroup = new THREE.Group(); scene.add(particlesGroup);
+            for (let i = 0; i < 600; i++) {
+                const mat = new THREE.SpriteMaterial({ map: textures[Math.floor(Math.random() * textures.length)], color: 0x818cf8, transparent: true, opacity: 0.6 });
+                const sprite = new THREE.Sprite(mat);
+                sprite.position.set((Math.random()-0.5)*40, (Math.random()-0.5)*40, (Math.random()-0.5)*20);
+                sprite.velocity = new THREE.Vector3(0, -(Math.random()*0.05 + 0.02), 0);
                 particlesGroup.add(sprite);
             }
             camera.position.z = 15;
-            const mouse = new THREE.Vector2();
-            window.addEventListener('mousemove', (event) => {
-                mouse.x = event.clientX / window.innerWidth - 0.5;
-                mouse.y = event.clientY / window.innerHeight - 0.5;
-            });
+            const mouse = { x: 0, y: 0 };
+            window.addEventListener('mousemove', e => { mouse.x = e.clientX/window.innerWidth-0.5; mouse.y = e.clientY/window.innerHeight-0.5; });
+
             const animate = () => {
-                particlesGroup.children.forEach(sprite => {
-                    sprite.position.add(sprite.velocity);
-                    if (sprite.position.y < -20) {
-                        sprite.position.y = 20;
-                    }
-                });
-                camera.position.x += (mouse.x * 5 - camera.position.x) * 0.05;
-                camera.position.y += (-mouse.y * 5 - camera.position.y) * 0.05;
+                particlesGroup.children.forEach(s => { s.position.add(s.velocity); if(s.position.y < -20) s.position.y = 20; });
+                camera.position.x += (mouse.x * 3 - camera.position.x) * 0.05;
+                camera.position.y += (-mouse.y * 3 - camera.position.y) * 0.05;
                 camera.lookAt(scene.position);
                 composer.render();
-                window.requestAnimationFrame(animate);
+                requestAnimationFrame(animate);
             };
             animate();
-            window.addEventListener('resize', () => {
-                camera.aspect = window.innerWidth / window.innerHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(window.innerWidth, window.innerHeight);
-                composer.setSize(window.innerWidth, window.innerHeight);
-                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-            });
         });
     </script>
 </body>
