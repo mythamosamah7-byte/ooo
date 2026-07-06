@@ -17,33 +17,71 @@
         .message .timestamp { font-size: 0.65rem; color: rgba(255, 255, 255, 0.6); margin-top: 4px; text-align: left; }
         .last-message { font-size: 0.8rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .unread-indicator { width: 10px; height: 10px; background-color: #3b82f6; border-radius: 50%; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
     </style>
 </head>
-<body class="flex h-screen overflow-hidden">
-    <aside class="w-1/3 md:w-1/4 h-full bg-[#112240] sidebar flex flex-col">
+<body class="flex h-screen overflow-hidden relative">
+
+    <!-- القائمة الجانبية اليمنى -->
+    <aside class="w-1/3 md:w-1/4 h-full bg-[#112240] sidebar flex flex-col z-20">
         <div class="p-4 border-b border-[#1e293b] flex justify-between items-center flex-shrink-0">
             <h1 class="text-xl font-bold text-white">محادثات الضيوف</h1>
             <a href="./index.html" title="العودة للصفحة الرئيسية" class="text-slate-400 hover:text-white">&larr;</a>
         </div>
-        <div id="chat-list" class="overflow-y-auto"></div>
+        <div id="chat-list" class="overflow-y-auto flex-1"></div>
     </aside>
 
-    <main class="w-2/3 md:w-3/4 h-full flex flex-col">
+    <!-- منطقة عرض المحادثة الرئيسية -->
+    <main class="w-2/3 md:w-3/4 h-full flex flex-col z-10">
         <div id="chat-welcome" class="flex flex-col items-center justify-center h-full text-slate-400">
             <svg class="w-16 h-16 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
             <h2 class="text-2xl font-semibold">اختر محادثة لعرضها</h2>
         </div>
         <div id="chat-view" class="hidden flex-1 flex-col overflow-hidden">
-            <div class="p-4 border-b border-[#1e293b] bg-[#112240] flex-shrink-0"><h2 id="chat-header-name" class="text-lg font-bold text-white"></h2></div>
+            <div class="p-4 border-b border-[#1e293b] bg-[#112240] flex-shrink-0 flex justify-between items-center relative">
+                <h2 id="chat-header-name" class="text-lg font-bold text-white"></h2>
+                
+                <!-- قائمة الثلاث نقاط العصرية -->
+                <div class="relative header-menu-container">
+                    <button id="chat-options-btn" class="text-slate-400 hover:text-white p-2 rounded-full hover:bg-slate-800 transition-colors focus:outline-none">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 10a2 2 0 110 4 2 2 0 010-4zm0-6a2 2 0 110 4 2 2 0 010-4zm0 12a2 2 0 110 4 2 2 0 010-4z"/></svg>
+                    </button>
+                    <div id="header-dropdown" class="hidden absolute left-0 mt-2 w-48 rounded-xl shadow-2xl bg-[#1e293b] border border-slate-700 z-50 overflow-hidden">
+                        <button id="delete-chat-btn" class="w-full text-right block px-4 py-3 text-sm text-red-400 hover:bg-slate-800 transition-colors">حذف المحادثة</button>
+                        <button id="ban-user-btn" class="w-full text-right block px-4 py-3 text-sm text-orange-400 hover:bg-slate-800 transition-colors">تبنيد المستخدم</button>
+                    </div>
+                </div>
+            </div>
+            
             <div id="chat-messages" class="flex-1 p-4 overflow-y-auto flex flex-col space-y-4"></div>
+            
             <div class="p-4 border-t border-[#1e293b] flex-shrink-0">
                  <div class="flex items-center">
-                     <input type="text" id="chat-input" placeholder="اكتب ردك..." class="flex-1 p-2 rounded-lg border bg-slate-800 border-slate-700 focus:outline-none focus:border-indigo-500">
-                     <button id="send-button" class="mr-3 bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg">إرسال</button>
+                     <input type="text" id="chat-input" placeholder="اكتب ردك..." class="flex-1 p-2 rounded-lg border bg-slate-800 border-slate-700 focus:outline-none focus:border-indigo-500 text-white">
+                     <button id="send-button" class="mr-3 bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg transition-colors">إرسال</button>
                  </div>
             </div>
         </div>
     </main>
+
+    <!-- مودال التأكيد المخصص -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-[#112240] border border-slate-700 w-full max-w-md p-6 rounded-xl shadow-2xl animate-fade-in">
+            <h3 id="modal-title" class="text-lg font-bold text-white mb-2"></h3>
+            <p id="modal-message" class="text-slate-400 text-sm mb-6"></p>
+            <div class="flex justify-end gap-3">
+                <button id="modal-cancel-btn" class="bg-slate-700 hover:bg-slate-600 text-white text-sm py-2 px-4 rounded-lg font-semibold transition-colors">إلغاء</button>
+                <button id="modal-confirm-btn" class="text-white text-sm py-2 px-4 rounded-lg font-semibold transition-colors">تأكيد</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نظام التوست المخصص لإشعارات -->
+    <div id="custom-toast" class="hidden fixed bottom-5 left-5 z-[100] bg-slate-800 border border-slate-700 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-2 transition-all transform translate-y-10 opacity-0 duration-300">
+        <span id="toast-message" class="text-sm font-semibold"></span>
+    </div>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -58,12 +96,24 @@ document.addEventListener('DOMContentLoaded', () => {
         chatHeaderName: document.getElementById('chat-header-name'),
         chatInput: document.getElementById('chat-input'),
         sendButton: document.getElementById('send-button'),
+        deleteChatBtn: document.getElementById('delete-chat-btn'),
+        banUserBtn: document.getElementById('ban-user-btn'),
+        chatOptionsBtn: document.getElementById('chat-options-btn'),
+        headerDropdown: document.getElementById('header-dropdown'),
+        customModal: document.getElementById('custom-modal'),
+        modalTitle: document.getElementById('modal-title'),
+        modalMessage: document.getElementById('modal-message'),
+        modalCancelBtn: document.getElementById('modal-cancel-btn'),
+        modalConfirmBtn: document.getElementById('modal-confirm-btn'),
+        customToast: document.getElementById('custom-toast'),
+        toastMessage: document.getElementById('toast-message')
     };
 
     const userDataString = localStorage.getItem('loggedInUser');
     if (!userDataString || JSON.parse(userDataString).username.toLowerCase() !== adminUsername.toLowerCase()) {
         alert("الوصول مرفوض. هذه الصفحة مخصصة للمدير فقط.");
         window.location.href = './index.html';
+        return;
     }
 
     const formatTimestamp = (timestamp) => {
@@ -74,27 +124,154 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const getChatDatabase = () => JSON.parse(localStorage.getItem('chatDatabase')) || {};
     const saveChatDatabase = (db) => localStorage.setItem('chatDatabase', JSON.stringify(db));
+    const getBannedUsers = () => JSON.parse(localStorage.getItem('bannedUsers')) || [];
+    const saveBannedUsers = (list) => localStorage.setItem('bannedUsers', JSON.stringify(list));
+
+    const showToast = (msg, isError = false) => {
+        dom.toastMessage.textContent = msg;
+        if(isError) {
+            dom.customToast.className = "fixed bottom-5 left-5 z-[100] bg-red-950 border border-red-800 text-red-200 px-5 py-3 rounded-xl shadow-2xl transition-all transform duration-300";
+        } else {
+            dom.customToast.className = "fixed bottom-5 left-5 z-[100] bg-slate-800 border border-slate-700 text-white px-5 py-3 rounded-xl shadow-2xl transition-all transform duration-300";
+        }
+        dom.customToast.classList.remove('hidden');
+        setTimeout(() => {
+            dom.customToast.classList.remove('opacity-0', 'translate-y-10');
+            dom.customToast.classList.add('opacity-100', 'translate-y-0');
+        }, 50);
+
+        setTimeout(() => {
+            dom.customToast.classList.remove('opacity-100', 'translate-y-0');
+            dom.customToast.classList.add('opacity-0', 'translate-y-10');
+            setTimeout(() => dom.customToast.classList.add('hidden'), 300);
+        }, 3000);
+    };
+
+    const showConfirm = (title, msg, onConfirm, isDangerous = true) => {
+        dom.modalTitle.textContent = title;
+        dom.modalMessage.textContent = msg;
+        dom.modalConfirmBtn.className = `${isDangerous ? 'bg-red-600 hover:bg-red-700' : 'bg-orange-600 hover:bg-orange-700'} text-white text-sm py-2 px-4 rounded-lg font-semibold transition-colors`;
+        
+        dom.customModal.classList.remove('hidden');
+        
+        const newConfirmBtn = dom.modalConfirmBtn.cloneNode(true);
+        dom.modalConfirmBtn.parentNode.replaceChild(newConfirmBtn, dom.modalConfirmBtn);
+        dom.modalConfirmBtn = newConfirmBtn;
+        
+        dom.modalConfirmBtn.addEventListener('click', () => {
+            onConfirm();
+            dom.customModal.classList.add('hidden');
+        });
+        
+        dom.modalCancelBtn.onclick = () => dom.customModal.classList.add('hidden');
+    };
+
+    const executeDeleteChat = (username) => {
+        showConfirm('حذف المحادثة', `هل أنت متأكد من حذف محادثة ${username} نهائياً؟`, () => {
+            const chatDB = getChatDatabase();
+            delete chatDB[username.toLowerCase()];
+            saveChatDatabase(chatDB);
+            showToast(`تم حذف محادثة ${username} بنجاح`);
+            if (currentChatId && currentChatId.toLowerCase() === username.toLowerCase()) {
+                currentChatId = null;
+                dom.chatView.classList.add('hidden');
+                dom.chatWelcome.classList.remove('hidden');
+            }
+            renderChatList();
+        }, true);
+    };
+
+    const executeToggleBan = (username) => {
+        let bannedList = getBannedUsers();
+        const userKey = username.toLowerCase();
+        const isCurrentlyBanned = bannedList.includes(userKey);
+
+        if (isCurrentlyBanned) {
+            bannedList = bannedList.filter(u => u !== userKey);
+            showToast(`تم إلغاء حظر المستخدم ${username}`);
+            saveBannedUsers(bannedList);
+            if (currentChatId && currentChatId.toLowerCase() === userKey) loadChat(username);
+            renderChatList();
+        } else {
+            showConfirm('تبنيد المستخدم', `هل أنت متأكد من تبنيد المستخدم ${username}؟ لن يتمكن من مراسلتك مجدداً.`, () => {
+                bannedList.push(userKey);
+                showToast(`تم تبنيد المستخدم ${username} بنجاح!`, true);
+                saveBannedUsers(bannedList);
+                if (currentChatId && currentChatId.toLowerCase() === userKey) loadChat(username);
+                renderChatList();
+            }, false);
+        }
+    };
 
     const renderChatList = () => {
         const chatDB = getChatDatabase();
+        const bannedList = getBannedUsers();
         const chatUsers = Object.keys(chatDB);
+        
         chatUsers.sort((a, b) => {
             const lastMsgA = chatDB[a][chatDB[a].length - 1]?.timestamp || 0;
             const lastMsgB = chatDB[b][chatDB[b].length - 1]?.timestamp || 0;
             return lastMsgB - lastMsgA;
         });
+        
         dom.chatListEl.innerHTML = '';
         chatUsers.forEach(username => {
             const userMessages = chatDB[username];
-            if (userMessages.length === 0) return;
+            if (!userMessages || userMessages.length === 0) return;
             const lastMessage = userMessages[userMessages.length - 1];
             const hasUnread = userMessages.some(msg => !msg.isReadByAdmin && msg.senderId !== adminUsername.toLowerCase());
+            const isBanned = bannedList.includes(username.toLowerCase());
+
             const div = document.createElement('div');
-            div.className = 'chat-list-item p-4 cursor-pointer';
+            div.className = 'chat-list-item p-4 cursor-pointer relative group flex justify-between items-center gap-2';
             div.dataset.chatId = username;
-            if (username === currentChatId) div.classList.add('active');
-            div.innerHTML = `<div class="flex justify-between items-center"><span class="font-bold ${hasUnread ? 'text-white' : ''}">${username}</span>${hasUnread ? '<div class="unread-indicator"></div>' : ''}</div><p class="last-message ${hasUnread ? 'font-semibold text-slate-300' : ''}">${lastMessage.text}</p>`;
-            div.addEventListener('click', () => loadChat(username));
+            if (currentChatId && username.toLowerCase() === currentChatId.toLowerCase()) div.classList.add('active');
+            
+            div.innerHTML = `
+                <div class="flex-1 min-w-0 pointer-events-none">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-bold truncate ${hasUnread ? 'text-white' : ''}">${username}</span>
+                        ${hasUnread ? '<div class="unread-indicator flex-shrink-0 mr-2"></div>' : ''}
+                    </div>
+                    <p class="last-message ${hasUnread ? 'font-semibold text-slate-300' : ''}">${lastMessage.text}</p>
+                </div>
+                <div class="relative flex-shrink-0 side-menu-container">
+                    <button class="side-dots-btn text-slate-400 hover:text-white p-1 rounded-full hover:bg-slate-700 opacity-100 md:opacity-0 group-hover:opacity-100 transition-opacity focus:outline-none">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 10a2 2 0 110 4 2 2 0 010-4zm0-6a2 2 0 110 4 2 2 0 010-4zm0 12a2 2 0 110 4 2 2 0 010-4z"/></svg>
+                    </button>
+                    <div class="side-dropdown hidden absolute left-0 mt-1 w-32 rounded-lg shadow-xl bg-[#1e293b] border border-slate-700 z-50 overflow-hidden">
+                        <button class="side-delete-btn w-full text-right block px-3 py-2 text-xs text-red-400 hover:bg-slate-800 transition-colors">حذف</button>
+                        <button class="side-ban-btn w-full text-right block px-3 py-2 text-xs text-orange-400 hover:bg-slate-800 transition-colors">${isBanned ? 'إلغاء الحظر' : 'تبنيد'}</button>
+                    </div>
+                </div>
+            `;
+
+            div.addEventListener('click', (e) => {
+                if (e.target.closest('.side-menu-container')) return;
+                loadChat(username);
+            });
+
+            const dotsBtn = div.querySelector('.side-dots-btn');
+            const sideDropdown = div.querySelector('.side-dropdown');
+
+            dotsBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeAllDropdowns(sideDropdown);
+                sideDropdown.classList.toggle('hidden');
+            });
+
+            div.querySelector('.side-delete-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                sideDropdown.classList.add('hidden');
+                executeDeleteChat(username);
+            });
+
+            div.querySelector('.side-ban-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                sideDropdown.classList.add('hidden');
+                executeToggleBan(username);
+            });
+
             dom.chatListEl.appendChild(div);
         });
     };
@@ -104,11 +281,24 @@ document.addEventListener('DOMContentLoaded', () => {
         dom.chatWelcome.classList.add('hidden');
         dom.chatView.classList.remove('hidden');
         dom.chatHeaderName.textContent = `المحادثة مع ${username}`;
-        dom.chatInput.disabled = false;
-        dom.chatInput.focus();
+        
+        const bannedList = getBannedUsers();
+        if (bannedList.includes(username.toLowerCase())) {
+            dom.banUserBtn.textContent = "إلغاء حظر المستخدم";
+            dom.chatInput.placeholder = "المستخدم محظور حالياً...";
+            dom.chatInput.disabled = true;
+            dom.sendButton.disabled = true;
+        } else {
+            dom.banUserBtn.textContent = "تبنيد المستخدم";
+            dom.chatInput.placeholder = "اكتب ردك...";
+            dom.chatInput.disabled = false;
+            dom.sendButton.disabled = false;
+            dom.chatInput.focus();
+        }
+
         const chatDB = getChatDatabase();
-        if (chatDB[username]) {
-            chatDB[username].forEach(msg => {
+        if (chatDB[username.toLowerCase()]) {
+            chatDB[username.toLowerCase()].forEach(msg => {
                 if (msg.senderId !== adminUsername.toLowerCase()) {
                     msg.isReadByAdmin = true;
                 }
@@ -122,7 +312,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const displayMessages = (username) => {
         dom.chatMessages.innerHTML = '';
         const chatDB = getChatDatabase();
-        const userMessages = chatDB[username] || [];
+        const userMessages = chatDB[username.toLowerCase()] || [];
         userMessages.forEach(msg => {
             const div = document.createElement('div');
             const isSentByAdmin = msg.senderId === adminUsername.toLowerCase();
@@ -136,9 +326,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const sendMessage = () => {
         const text = dom.chatInput.value.trim();
         if (!text || !currentChatId) return;
+
+        if (getBannedUsers().includes(currentChatId.toLowerCase())) {
+            showToast("لا يمكنك مراسلة مستخدم محظور.", true);
+            return;
+        }
+
         const chatDB = getChatDatabase();
+        const userKey = currentChatId.toLowerCase();
         const newMessage = { senderId: adminUsername.toLowerCase(), text: text, timestamp: Date.now() };
-        chatDB[currentChatId].push(newMessage);
+        if (!chatDB[userKey]) chatDB[userKey] = [];
+        chatDB[userKey].push(newMessage);
         saveChatDatabase(chatDB);
         dom.chatInput.value = '';
         dom.chatInput.focus();
@@ -146,17 +344,43 @@ document.addEventListener('DOMContentLoaded', () => {
         renderChatList();
     };
 
+    dom.chatOptionsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeAllDropdowns(dom.headerDropdown);
+        dom.headerDropdown.classList.toggle('hidden');
+    });
+
+    dom.deleteChatBtn.addEventListener('click', () => {
+        if (!currentChatId) return;
+        dom.headerDropdown.classList.add('hidden');
+        executeDeleteChat(currentChatId);
+    });
+
+    dom.banUserBtn.addEventListener('click', () => {
+        if (!currentChatId) return;
+        dom.headerDropdown.classList.add('hidden');
+        executeToggleBan(currentChatId);
+    });
+
+    const closeAllDropdowns = (exceptElement) => {
+        document.querySelectorAll('.side-dropdown, #header-dropdown').forEach(dropdown => {
+            if (dropdown !== exceptElement) dropdown.classList.add('hidden');
+        });
+    };
+
+    window.addEventListener('click', () => closeAllDropdowns(null));
     dom.sendButton.addEventListener('click', sendMessage);
     dom.chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMessage(); });
+    
     window.addEventListener('storage', (event) => {
-        if (event.key === 'chatDatabase') {
+        if (event.key === 'chatDatabase' || event.key === 'bannedUsers') {
             renderChatList();
             if (currentChatId) {
                 displayMessages(currentChatId);
             }
         }
     });
-    dom.chatInput.disabled = true;
+
     renderChatList();
 });
 </script>
