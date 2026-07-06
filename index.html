@@ -49,89 +49,26 @@
             transition: background-color 0.3s ease, color 0.3s ease; 
         }
         
-        #code-canvas {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
-        }
-        .body-overlay {
-            background-color: var(--bg-overlay);
-            backdrop-filter: blur(1px);
-            -webkit-backdrop-filter: blur(1px);
-            transition: background-color 0.3s ease;
-            position: relative;
-            z-index: 10;
-        }
-
-        .hacker-scene {
-            position: fixed; top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 95vw; max-width: 1400px; height: 70vh;
-            z-index: 5;
-            opacity: 1;
-            display: flex; justify-content: center; align-items: center;
-            perspective: 1200px;
-            pointer-events: none;
-        }
-        .screens-container {
-            position: relative; width: 100%; height: 100%;
-            transform: rotateX(-14deg); transform-style: preserve-3d;
-        }
-        .screen {
-            position: absolute; top: 0; padding: 15px; border-radius: 12px; overflow: hidden;
-            border: 1px solid var(--border-color);
-            background: rgba(17, 34, 64, 0.5);
-            animation: float 10s ease-in-out infinite;
-            transition: all 0.5s ease;
-        }
-        html.light .screen {
-             background: rgba(255, 255, 255, 0.5);
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotateY(var(--y-rot)); }
-            50% { transform: translateY(-12px) rotateY(var(--y-rot)); }
-        }
+        #code-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        .body-overlay { background-color: var(--bg-overlay); backdrop-filter: blur(1px); -webkit-backdrop-filter: blur(1px); transition: background-color 0.3s ease; position: relative; z-index: 10; }
+        .hacker-scene { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 95vw; max-width: 1400px; height: 70vh; z-index: 5; opacity: 1; display: flex; justify-content: center; align-items: center; perspective: 1200px; pointer-events: none; }
+        .screens-container { position:relative; width: 100%; height: 100%; transform: rotateX(-14deg); transform-style: preserve-3d; }
+        .screen { position: absolute; top: 0; padding: 15px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color); background: rgba(17, 34, 64, 0.5); animation: float 10s ease-in-out infinite; transition: all 0.5s ease; }
+        html.light .screen { background: rgba(255, 255, 255, 0.5); }
+        @keyframes float { 0%, 100% { transform: translateY(0px) rotateY(var(--y-rot)); } 50% { transform: translateY(-12px) rotateY(var(--y-rot)); } }
         #screen1 { width: 20%; height: 65%; left: -2%; --y-rot: 38deg; transform: rotateY(var(--y-rot)); animation-delay: -1.5s; }
         #screen2 { width: 20%; height: 80%; left: 17%; --y-rot: 18deg; transform: rotateY(var(--y-rot)); animation-delay: -3.5s; }
         #screen3 { width: 32%; height: 95%; left: 34%; z-index: 10; --y-rot: 0deg; transform: translateZ(25px); animation-delay: -2.5s; }
         #screen4 { width: 20%; height: 80%; left: 63%; --y-rot: -18deg; transform: rotateY(var(--y-rot)); animation-delay: -5.5s; }
         #screen5 { width: 20%; height: 65%; left: 82%; --y-rot: -38deg; transform: rotateY(var(--y-rot)); animation-delay: -4.5s; }
         
-        .code-output {
-            color: var(--screen-text-color);
-            font-family: 'Fira Code', 'Consolas', monospace;
-            font-size: 11px; white-space: pre-wrap; word-break: break-all;
-            opacity: 0.9;
-        }
-        
-        .cursor {
-            display: inline-block;
-            width: 7px;
-            height: 14px;
-            background-color: var(--accent-color);
-            animation: blink 1s step-end infinite;
-            vertical-align: bottom;
-            box-shadow: 0 0 8px var(--accent-color);
-        }
+        .code-output { color: var(--screen-text-color); font-family: 'Fira Code', 'Consolas', monospace; font-size: 11px; white-space: pre-wrap; word-break: break-all; opacity: 0.9; }
+        .cursor { display: inline-block; width: 7px; height: 14px; background-color: var(--accent-color); animation: blink 1s step-end infinite; vertical-align: bottom; box-shadow: 0 0 8px var(--accent-color); }
         @keyframes blink { 50% { opacity: 0; } }
         
-        .gradient-text {
-            background: linear-gradient(90deg, #a78bfa, var(--accent-color));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }       
-        .card-bg { 
-            background-color: var(--card-bg-color); 
-            border: 1px solid var(--border-color); 
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            transition: background-color 0.3s, border-color 0.3s; 
-        }
-        .header-bg { 
-            background-color: var(--card-bg-color); 
-            border-bottom: 1px solid var(--border-color); 
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-        }
+        .gradient-text { background: linear-gradient(90deg, #a78bfa, var(--accent-color)); -webkit-background-clip: text; background-clip: text; color: transparent; }       
+        .card-bg { background-color: var(--card-bg-color); border: 1px solid var(--border-color); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background-color 0.3s, border-color 0.3s; }
+        .header-bg { background-color: var(--card-bg-color); border-bottom: 1px solid var(--border-color); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
         .section-animate { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
         .section-visible { opacity: 1; transform: translateY(0); }
         .tilt-card { position: relative; transform-style: preserve-3d; transition: transform 0.1s ease-out; will-change: transform; perspective: 1000px; }
@@ -144,7 +81,6 @@
         .message .timestamp { font-size: 0.65rem; color: rgba(255, 255, 255, 0.6); margin-top: 4px; text-align: left; }
         .message.received .timestamp { color: var(--text-secondary); }
         .notification-badge { background-color: #ef4444; color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; display: flex; justify-content: center; align-items: center; position: absolute; top: -5px; right: -10px; border: 2px solid var(--bg-primary); }
-
     </style>
 </head>
 <body>
@@ -238,7 +174,7 @@
 <script>
 document.addEventListener('DOMContentLoaded', () => {
 
-    // --- Flowing Code & Hacker Scene Animation Logic (Original) ---
+    // --- Flowing Code & Hacker Scene Animation Logic ---
     const canvas = document.getElementById('code-canvas');
     const ctx = canvas.getContext('2d');
     let animationFrameId;
@@ -264,7 +200,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const adminUsername = "Maytham";
     let currentUser = null; 
 
-    // --- NEW: Notification Logic Variables ---
     let originalTitle = document.title;
     let notificationInterval = null;
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -274,14 +209,14 @@ document.addEventListener('DOMContentLoaded', () => {
         en: { welcomeMessage: "Welcome", logoutButton: "Logout", heroTitle: "Welcome to My Creative Space", heroSubtitle: "From an idea to a tangible reality, I transform your thoughts into innovative and effective software solutions that meet your digital needs.", aboutMeTitle: "About Me", aboutMeText: "My name is Maytham Osamah, a diploma student in Web Programming and Development. I'm passionate about turning complex ideas into user-friendly web applications. I have good experience with both front-end and back-end languages and always strive to learn what's new in tech.", whatIOfferTitle: "What I Offer", whatIOfferText: "This website is my platform to showcase my skills and take on your projects. I offer comprehensive programming and development services, from simple informational sites to complex applications. My goal is to deliver high-quality software solutions that meet your ambitions.", ctaTitle: "Have a Project Idea?", ctaSubtitle: "Let's talk about your project details and see how we can bring it to life.", ctaButton: "Start Chat Now", chatTitle: "Live Chat", chatPlaceholder: "Type your message...", chatSendButton: "Send", adminChatAria: "Go to chats page", langToggleAria: "Switch to Arabic language", themeToggleAria: "Toggle light and dark mode" }
     };
     
-    const dom = {
+    let dom = {
         langToggle: document.getElementById('lang-toggle'), themeToggle: document.getElementById('theme-toggle'), darkIcon: document.getElementById('theme-icon-dark'), lightIcon: document.getElementById('theme-icon-light'), userMenuButton: document.getElementById('user-menu-button'), userMenu: document.getElementById('user-menu'), logoutLink: document.getElementById('logout-link'), usernameDisplay: document.getElementById('username-display'), startChatButton: document.getElementById('start-chat-button'), adminChatLink: document.getElementById('admin-chat-link'), chatWidget: document.getElementById('chat-widget'), closeChatWidget: document.getElementById('close-chat-widget'), chatWidgetInput: document.getElementById('chat-widget-input'), chatWidgetSendButton: document.getElementById('chat-widget-send-button'), chatWidgetMessages: document.getElementById('chat-widget-messages'), notificationBadge: document.getElementById('notification-badge'),
     };
     
-    // --- Helper Functions ---
     const formatTimestamp = (timestamp) => { if (!timestamp) return ''; const date = new Date(timestamp); return date.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', hour12: true }); };
     const getChatDatabase = () => JSON.parse(localStorage.getItem('chatDatabase')) || {};
     const saveChatDatabase = (db) => localStorage.setItem('chatDatabase', JSON.stringify(db));
+    
     const setLanguage = (lang) => {
         document.documentElement.lang = lang;
         document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -293,6 +228,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     const welcomeText = translations[lang][key];
                     const username = dom.usernameDisplay ? dom.usernameDisplay.textContent : '';
                     el.innerHTML = `${welcomeText}, <span id="username-display" class="gradient-text">${username}</span>`;
+                    // إعادة إسناد عنصر العرض المفقود لمنع حدوث مشكلة قطع الاتصال بالـ DOM
+                    dom.usernameDisplay = document.getElementById('username-display');
                 } else { el.textContent = translations[lang][key]; }
             }
         });
@@ -302,24 +239,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         if (dom.chatWidgetInput) dom.chatWidgetInput.placeholder = translations[lang].chatPlaceholder;
     };
+    
     const applyTheme = (theme) => { document.documentElement.classList.toggle('light', theme === 'light'); document.documentElement.classList.toggle('dark', theme === 'dark'); dom.darkIcon.classList.toggle('hidden', theme === 'light'); dom.lightIcon.classList.toggle('hidden', theme !== 'light'); };
 
-    // --- NEW: Guest & Admin Notification Logic ---
     function playNotificationSound() {
         try {
             const oscillator = audioCtx.createOscillator();
             const gainNode = audioCtx.createGain();
             oscillator.connect(gainNode);
             gainNode.connect(audioCtx.destination);
-            gainNode.gain.value = 0.1; // Low volume
-            oscillator.frequency.value = 800; // Tone pitch
+            gainNode.gain.value = 0.1; 
+            oscillator.frequency.value = 800; 
             oscillator.type = 'sine';
             oscillator.start(audioCtx.currentTime);
-            oscillator.stop(audioCtx.currentTime + 0.2); // Play for 0.2 seconds
-        } catch(e) {
-            console.error("Could not play sound:", e);
-        }
+            oscillator.stop(audioCtx.currentTime + 0.2); 
+        } catch(e) { console.error("Could not play sound:", e); }
     }
+    
     function showTitleNotification() {
         if (notificationInterval) clearInterval(notificationInterval);
         let isOriginalTitle = true;
@@ -328,11 +264,13 @@ document.addEventListener('DOMContentLoaded', () => {
             isOriginalTitle = !isOriginalTitle;
         }, 1200);
     }
+    
     function clearTitleNotification() {
         clearInterval(notificationInterval);
         notificationInterval = null;
         document.title = originalTitle;
     }
+    
     const updateAdminNotificationBadge = () => {
         if (!currentUser || currentUser.username.toLowerCase() !== adminUsername.toLowerCase()) return;
         const chatDB = getChatDatabase();
@@ -350,12 +288,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // --- Core Chat Functions (localStorage based) ---
     const handleUser = (user) => {
         currentUser = user;
         if (user) {
             const isUserAdmin = user.username.toLowerCase() === adminUsername.toLowerCase();
-            dom.usernameDisplay.textContent = isUserAdmin ? 'المدير' : user.username;
+            if(dom.usernameDisplay) dom.usernameDisplay.textContent = isUserAdmin ? 'المدير' : user.username;
             dom.userMenuButton.textContent = user.username[0].toUpperCase();
             dom.startChatButton.style.display = isUserAdmin ? 'none' : 'inline-block';
             dom.adminChatLink.style.display = isUserAdmin ? 'block' : 'none';
@@ -364,21 +301,41 @@ document.addEventListener('DOMContentLoaded', () => {
                 updateAdminNotificationBadge();
             }
         } else {
-            dom.usernameDisplay.textContent = 'الضيف'; dom.userMenuButton.textContent = 'ض'; dom.startChatButton.style.display = 'none'; dom.adminChatLink.style.display = 'none'; dom.userMenuButton.disabled = true;
+            if(dom.usernameDisplay) dom.usernameDisplay.textContent = 'الضيف'; dom.userMenuButton.textContent = 'ض'; dom.startChatButton.style.display = 'none'; dom.adminChatLink.style.display = 'none'; dom.userMenuButton.disabled = true;
         }
         setLanguage(localStorage.getItem('language') || 'ar');
     };
-    const checkUserLogin = () => {
-        const userDataString = localStorage.getItem('loggedInUser');
-        if (!userDataString) {
+
+    function checkUserLogin() {
+        const userJson = localStorage.getItem('loggedInUser');
+        if (!userJson) {
             window.location.href = './login.html';
             return;
         }
-        handleUser(JSON.parse(userDataString));
-    };
+        const user = JSON.parse(userJson);
+        handleUser(user);
+    }
+
     const displayMessages = () => {
         if (!currentUser) return;
         dom.chatWidgetMessages.innerHTML = '';
+        
+        const bannedUsers = JSON.parse(localStorage.getItem('bannedUsers')) || [];
+        if (bannedUsers.includes(currentUser.username.toLowerCase())) {
+            const banDiv = document.createElement('div');
+            banDiv.className = 'message received bg-red-900/50 text-red-200 self-center text-center p-3 rounded-lg w-full';
+            banDiv.innerHTML = `<span>عذراً، لقد تم حظر حسابك من قبل المسؤول ولا يمكنك استخدام المحادثة.</span>`;
+            dom.chatWidgetMessages.appendChild(banDiv);
+            dom.chatWidgetInput.disabled = true;
+            dom.chatWidgetInput.placeholder = "لقد تم حظرك!";
+            dom.chatWidgetSendButton.disabled = true;
+            return;
+        }
+
+        dom.chatWidgetInput.disabled = false;
+        dom.chatWidgetInput.placeholder = translations[document.documentElement.lang || 'ar'].chatPlaceholder;
+        dom.chatWidgetSendButton.disabled = false;
+
         const chatDB = getChatDatabase();
         const userMessages = chatDB[currentUser.username.toLowerCase()] || [];
         if (userMessages.length === 0) {
@@ -397,9 +354,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         dom.chatWidgetMessages.scrollTop = dom.chatWidgetMessages.scrollHeight;
     };
+
     const sendMessage = () => {
+        if (!currentUser) return;
+
+        const bannedUsers = JSON.parse(localStorage.getItem('bannedUsers')) || [];
+        if (bannedUsers.includes(currentUser.username.toLowerCase())) {
+            alert("تم حظرك من استخدام المحادثة الفورية.");
+            displayMessages();
+            return;
+        }
+
         const text = dom.chatWidgetInput.value.trim();
-        if (!text || !currentUser) return;
+        if (!text) return;
+        
         const chatDB = getChatDatabase();
         const userKey = currentUser.username.toLowerCase();
         if (!chatDB[userKey]) { chatDB[userKey] = []; }
@@ -411,7 +379,6 @@ document.addEventListener('DOMContentLoaded', () => {
         displayMessages();
     };
     
-    // --- Event Listeners ---
     dom.langToggle.addEventListener('click', () => { const newLang = document.documentElement.lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('language', newLang); setLanguage(newLang); });
     dom.themeToggle.addEventListener('click', () => { const newTheme = document.documentElement.classList.contains('light') ? 'dark' : 'light'; localStorage.setItem('theme', newTheme); applyTheme(newTheme); });
     dom.userMenuButton.addEventListener('click', (e) => { e.stopPropagation(); if (!dom.userMenuButton.disabled) { dom.userMenu.classList.toggle('hidden'); } });
@@ -421,6 +388,7 @@ document.addEventListener('DOMContentLoaded', () => {
     dom.closeChatWidget.addEventListener('click', () => { dom.chatWidget.classList.add('hidden'); });
     dom.chatWidgetSendButton.addEventListener('click', sendMessage);
     dom.chatWidgetInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendMessage(); } });
+
     const tiltCards = document.querySelectorAll('.tilt-card');
     tiltCards.forEach(card => {
         card.addEventListener('mousemove', e => { const rect = card.getBoundingClientRect(); const x = e.clientX - rect.left; const y = e.clientY - rect.top; const { offsetWidth: width, offsetHeight: height } = card; const rotateX = ((height / 2) - y) / 10; const rotateY = (x - (width / 2)) / 10; card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`; card.style.setProperty('--mouse-x', `${x}px`); card.style.setProperty('--mouse-y', `${y}px`); });
@@ -431,41 +399,35 @@ document.addEventListener('DOMContentLoaded', () => {
     sections.forEach(section => observer.observe(section));
     
     window.addEventListener('storage', (event) => {
-        if (event.key === 'chatDatabase' && currentUser) {
-            // Logic for Admin
-            if (currentUser.username.toLowerCase() === adminUsername.toLowerCase()) {
-                updateAdminNotificationBadge();
-            } 
-            // Logic for Guest
-            else {
-                const oldDb = JSON.parse(event.oldValue || '{}');
-                const newDb = getChatDatabase();
-                const userKey = currentUser.username.toLowerCase();
-                const oldMessages = oldDb[userKey] || [];
-                const newMessages = newDb[userKey] || [];
+        if (currentUser) {
+            if (event.key === 'chatDatabase' || event.key === 'bannedUsers') {
+                if (currentUser.username.toLowerCase() === adminUsername.toLowerCase()) {
+                    updateAdminNotificationBadge();
+                } else {
+                    const oldDb = JSON.parse(event.oldValue || '{}');
+                    const newDb = getChatDatabase();
+                    const userKey = currentUser.username.toLowerCase();
+                    const oldMessages = oldDb[userKey] || [];
+                    const newMessages = newDb[userKey] || [];
 
-                if (newMessages.length > oldMessages.length) {
-                    const lastMessage = newMessages[newMessages.length - 1];
-                    if (lastMessage.senderId === adminUsername.toLowerCase()) {
-                        if (dom.chatWidget.classList.contains('hidden')) {
-                            playNotificationSound();
-                            showTitleNotification();
+                    if (newMessages.length > oldMessages.length) {
+                        const lastMessage = newMessages[newMessages.length - 1];
+                        if (lastMessage.senderId === adminUsername.toLowerCase()) {
+                            if (dom.chatWidget.classList.contains('hidden')) {
+                                playNotificationSound();
+                                showTitleNotification();
+                            }
                         }
                     }
-                }
-                if (!dom.chatWidget.classList.contains('hidden')) {
                     displayMessages();
                 }
             }
         }
     });
 
-    // --- Initial Load ---
     applyTheme(localStorage.getItem('theme') || 'dark');
     checkUserLogin();
 });
 </script>
-
 </body>
-
 </html>
